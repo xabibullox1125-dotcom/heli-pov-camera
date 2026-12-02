@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Vertolyot virtual kamera</title>
+<style>
+html,body{height:100%;margin:0;background:#0b0b0c;color:#f2f2f2;font:15px/1.4 -apple-system,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}#c{display:block;touch-action:none}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 8px;display:flex;justify-content:space-between;gap:12px;background:linear-gradient(#000a,#0000);pointer-events:none}
+#st{font-weight:700}
+#bot{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(#0000,#000c)}
+#track{height:4px;background:#ffffff33;border-radius:2px;overflow:hidden;margin-bottom:12px}#bar{height:100%;width:0;background:#ff3b30}
+#btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:600 15px/1 -apple-system,system-ui,sans-serif;border:0;border-radius:999px;padding:13px 18px;min-height:46px;color:#fff;background:#ffffff26}
+button:disabled{opacity:.4}#rec{background:#ff3b30}#go{background:#0a84ff}
+#msg{margin-top:10px;text-align:center;font-size:14px;opacity:.9;min-height:1.4em}
+#cnt{position:fixed;inset:0;display:grid;place-items:center;font:800 120px/1 system-ui;color:#fff;text-shadow:0 4px 30px #000;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div id="load">3D sahna yuklanmoqda...</div>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div id="top"><span id="st">Erkin rejim</span><span>Telefonni burang</span></div>
+<div id="bot"><div id="track"><div id="bar"></div></div>
+<div id="btns"><button id="go" type="button">Giroskopni yoqish</button><button id="rec" type="button" disabled>● 12 s yozish</button><button id="play" type="button" disabled>▶ Ko'rish</button><button id="save" type="button" hidden>Faylni saqlash</button><button id="copy" type="button" hidden>Nusxa olish</button></div>
+<div id="msg">Avval "Giroskopni yoqish"ni bosing.</div></div>
+<div id="cnt" hidden>3</div>
+<script type="module">import('./live.js').then(()=>{document.getElementById('load').hidden=true}).catch(e=>{document.getElementById('load').textContent='Xato: '+(e&&e.message||e)});</script>
+</body></html>
